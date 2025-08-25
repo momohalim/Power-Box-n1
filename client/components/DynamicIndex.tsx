@@ -1006,6 +1006,12 @@ export default function DynamicIndex() {
             }
           />
         )}
+
+        {/* Real-time Update Notification */}
+        <RealtimeUpdateNotification
+          show={updateReceived}
+          onHide={clearUpdateNotification}
+        />
       </div>
 
       {/* Enhanced Structured Data */}
