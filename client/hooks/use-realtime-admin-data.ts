@@ -36,6 +36,11 @@ export function useRealtimeAdminData() {
 
     loadInitialData();
 
+    // Temporarily disable real-time subscription for debugging
+    console.log("Real-time subscription temporarily disabled for debugging");
+
+    // TODO: Re-enable real-time subscription once basic data loading is fixed
+    /*
     // Set up real-time subscription
     const channel = supabase
       .channel("admin_content_changes")
@@ -68,6 +73,7 @@ export function useRealtimeAdminData() {
       .subscribe((status) => {
         console.log("Real-time subscription status:", status);
       });
+    */
 
     // Cleanup function
     return () => {
