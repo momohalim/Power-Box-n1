@@ -38,7 +38,8 @@ import { StickyCTA } from "@/components/StickyCTA";
 import { CustomerReviews } from "@/components/CustomerReviews";
 import { ExitIntentPopup } from "@/components/ExitIntentPopup";
 import { useExitIntent } from "@/hooks/use-exit-intent";
-import { useRealtimeAdminData } from "@/hooks/use-realtime-admin-data";
+// import { useRealtimeAdminData } from "@/hooks/use-realtime-admin-data";
+import { useSimpleAdminData as useRealtimeAdminData } from "@/hooks/use-simple-admin-data";
 import { AdminData } from "@/lib/admin-storage-supabase";
 import { RealtimeUpdateNotification } from "@/components/RealtimeUpdateNotification";
 
