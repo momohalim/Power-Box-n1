@@ -45,12 +45,13 @@ export function useRealtimeAdminData() {
         },
         async (payload) => {
           console.log("Real-time update detected:", payload);
-          
+
           try {
             // Reload all admin data when any change occurs
             const updatedData = await getAdminData();
             if (mounted) {
               setAdminData(updatedData);
+              setUpdateReceived(true); // Trigger notification
               console.log("Admin data updated via real-time subscription");
             }
           } catch (err) {
