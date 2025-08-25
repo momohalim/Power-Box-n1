@@ -90,8 +90,6 @@ export async function deleteImage(url: string): Promise<boolean> {
 // Get admin data from Supabase
 export async function getSupabaseAdminData(): Promise<AdminData | null> {
   try {
-    console.log("Fetching admin data from Supabase...");
-
     const { data, error } = await supabase
       .from("admin_content")
       .select("*")
