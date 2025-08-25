@@ -9,9 +9,15 @@ export async function checkSupabaseConnection(): Promise<boolean> {
       .from("admin_content")
       .select("count")
       .limit(1);
-    return !error;
+
+    if (error) {
+      console.error("Supabase connection error:", error);
+      return false;
+    }
+
+    return true;
   } catch (error) {
-    console.warn("Supabase connection test failed:", error);
+    console.error("Supabase connection test failed:", error);
     return false;
   }
 }
@@ -22,8 +28,19 @@ export async function uploadImage(
   path: string,
 ): Promise<string | null> {
   try {
+    console.log(
+      "Starting upload for file:",
+      file.name,
+      "size:",
+      file.size,
+      "type:",
+      file.type,
+    );
+
     const fileExt = file.name.split(".").pop();
-    const fileName = `${path}_${Date.now()}.${fileExt}`;
+    const fileName = `${path}.${fileExt}`;
+
+    console.log("Generated filename:", fileName);
 
     const { data, error } = await supabase.storage
       .from("images")
@@ -33,18 +50,25 @@ export async function uploadImage(
       });
 
     if (error) {
-      console.error("Upload error:", error);
+      console.error("Supabase upload error:", error);
+      console.error("Error details:", {
+        message: error.message,
+        error: error,
+      });
       return null;
     }
+
+    console.log("Upload successful, data:", data);
 
     // Get public URL
     const { data: urlData } = supabase.storage
       .from("images")
       .getPublicUrl(data.path);
 
+    console.log("Generated public URL:", urlData.publicUrl);
     return urlData.publicUrl;
   } catch (error) {
-    console.error("Upload failed:", error);
+    console.error("Upload failed with exception:", error);
     return null;
   }
 }

@@ -38,7 +38,9 @@ import { StickyCTA } from "@/components/StickyCTA";
 import { CustomerReviews } from "@/components/CustomerReviews";
 import { ExitIntentPopup } from "@/components/ExitIntentPopup";
 import { useExitIntent } from "@/hooks/use-exit-intent";
-import { getAdminData, AdminData } from "@/lib/admin-storage-supabase";
+import { useRealtimeAdminData } from "@/hooks/use-realtime-admin-data";
+import { AdminData } from "@/lib/admin-storage-supabase";
+import { RealtimeUpdateNotification } from "@/components/RealtimeUpdateNotification";
 
 // Icon mapping for features
 const iconMap: Record<string, React.ComponentType<any>> = {
@@ -55,7 +57,13 @@ const iconMap: Record<string, React.ComponentType<any>> = {
 };
 
 export default function DynamicIndex() {
-  const [adminData, setAdminData] = useState<AdminData | null>(null);
+  const {
+    adminData,
+    isLoading,
+    error,
+    updateReceived,
+    clearUpdateNotification,
+  } = useRealtimeAdminData();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [showExitIntent, setShowExitIntent] = useState(false);
@@ -64,23 +72,18 @@ export default function DynamicIndex() {
   const walmartUrl =
     "https://www.walmart.com/ip/Healthy-Snack-Box-Tasty-Nutrient-Rich-Variety-42-Count-by-Gift-A-Snack/14479818419?selectedSellerId=16964&selectedOfferId=BEA9DA42A8853A4C927EECB4D702F303&clickid=3PE2sMyDBxycW1s0QQThKWW7Ukp2AmR-AQ%3AGxo0&irgwc=1&sourceid=imp_3PE2sMyDBxycW1s0QQThKWW7Ukp2AmR-AQ%3AGxo0&veh=aff&wmlspartner=imp_5610446&affiliates_ad_id=565706&campaign_id=9383&sharedid=mp_16964_2016489964_knpf1_4mtlu49_BEA9DA42A8853A4C927EECB4D702F303&utm_source=landing&utm_medium=cta&utm_campaign=snackbox";
 
-  // Load admin data on mount and set up SEO
+  // Update SEO meta tags when admin data changes
   useEffect(() => {
-    const loadData = async () => {
-      const data = await getAdminData();
-      setAdminData(data);
-
+    if (adminData) {
       // Update SEO meta tags
-      if (data.seo.metaTitle) {
-        document.title = data.seo.metaTitle;
+      if (adminData.seo.metaTitle) {
+        document.title = adminData.seo.metaTitle;
       }
 
-      updateMetaTag("description", data.seo.metaDescription);
-      updateMetaTag("keywords", data.seo.metaKeywords);
-    };
-
-    loadData();
-  }, []);
+      updateMetaTag("description", adminData.seo.metaDescription);
+      updateMetaTag("keywords", adminData.seo.metaKeywords);
+    }
+  }, [adminData]);
 
   const updateMetaTag = (name: string, content: string) => {
     let meta = document.querySelector(`meta[name="${name}"]`);
@@ -166,11 +169,51 @@ export default function DynamicIndex() {
     }
   }, [isModalOpen]);
 
-  // Show loading or default content if admin data isn't loaded yet
+  // Show loading state
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-blue-600 mx-auto mb-4"></div>
+          <p className="text-lg text-gray-600">Loading content...</p>
+          <p className="text-sm text-gray-500 mt-2">
+            Setting up real-time updates...
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  // Show error state
+  if (error) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-red-50 to-pink-100">
+        <div className="text-center p-8 bg-white rounded-lg shadow-lg max-w-md">
+          <div className="text-red-500 text-xl mb-4">
+            ⚠️ Error Loading Content
+          </div>
+          <p className="text-gray-600 mb-4">{error}</p>
+          <button
+            onClick={() => window.location.reload()}
+            className="bg-red-600 text-white px-6 py-2 rounded-lg hover:bg-red-700 transition-colors"
+          >
+            Reload Page
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  // Show no data state
   if (!adminData) {
     return (
-      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
-        <div className="text-lg">Loading...</div>
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 to-gray-100">
+        <div className="text-center">
+          <p className="text-lg text-gray-600">No content available</p>
+          <p className="text-sm text-gray-500 mt-2">
+            Please check your connection and try again
+          </p>
+        </div>
       </div>
     );
   }
@@ -593,9 +636,6 @@ export default function DynamicIndex() {
                       size="lg"
                       className="[&>div:first-child>span:last-child]:text-4xl sm:[&>div:first-child>span:last-child]:text-5xl [&>div:first-child>span:last-child]:font-bold [&>div:first-child>span:last-child]:text-green-600"
                     />
-                    <p className="text-red-600 font-semibold text-lg mt-2">
-                      You save 26% - Limited time!
-                    </p>
                   </div>
 
                   {/* Benefits with Checkmarks */}
@@ -978,6 +1018,12 @@ export default function DynamicIndex() {
             }
           />
         )}
+
+        {/* Real-time Update Notification */}
+        <RealtimeUpdateNotification
+          show={updateReceived}
+          onHide={clearUpdateNotification}
+        />
       </div>
 
       {/* Enhanced Structured Data */}
