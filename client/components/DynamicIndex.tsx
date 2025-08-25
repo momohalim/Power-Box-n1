@@ -593,9 +593,6 @@ export default function DynamicIndex() {
                       size="lg"
                       className="[&>div:first-child>span:last-child]:text-4xl sm:[&>div:first-child>span:last-child]:text-5xl [&>div:first-child>span:last-child]:font-bold [&>div:first-child>span:last-child]:text-green-600"
                     />
-                    <p className="text-red-600 font-semibold text-lg mt-2">
-                      You save 26% - Limited time!
-                    </p>
                   </div>
 
                   {/* Benefits with Checkmarks */}
