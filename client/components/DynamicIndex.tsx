@@ -40,6 +40,7 @@ import { ExitIntentPopup } from "@/components/ExitIntentPopup";
 import { useExitIntent } from "@/hooks/use-exit-intent";
 import { useRealtimeAdminData } from "@/hooks/use-realtime-admin-data";
 import { AdminData } from "@/lib/admin-storage-supabase";
+import { RealtimeUpdateNotification } from "@/components/RealtimeUpdateNotification";
 
 // Icon mapping for features
 const iconMap: Record<string, React.ComponentType<any>> = {
