@@ -78,7 +78,8 @@ export function useRealtimeAdminData() {
     // Cleanup function
     return () => {
       mounted = false;
-      supabase.removeChannel(channel);
+      // TODO: Re-enable when real-time subscription is restored
+      // supabase.removeChannel(channel);
     };
   }, []);
 
