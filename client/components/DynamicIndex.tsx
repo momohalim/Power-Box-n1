@@ -57,7 +57,7 @@ const iconMap: Record<string, React.ComponentType<any>> = {
 };
 
 export default function DynamicIndex() {
-  const { adminData, isLoading, error } = useRealtimeAdminData();
+  const { adminData, isLoading, error, updateReceived, clearUpdateNotification } = useRealtimeAdminData();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [showExitIntent, setShowExitIntent] = useState(false);
