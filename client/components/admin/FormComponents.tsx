@@ -151,15 +151,20 @@ export function ImageUpload({
     setIsUploading(true);
     try {
       // Generate a unique path for the image
-      const path = `admin_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+      const fileExt = file.name.split(".").pop();
+      const uniqueId = Math.random().toString(36).substring(2, 11);
+      const path = `admin_${Date.now()}_${uniqueId}`;
+
+      console.log("Uploading file:", file.name, "to path:", path);
 
       // Upload to Supabase Storage
       const uploadedUrl = await uploadImage(file, path);
 
       if (uploadedUrl) {
+        console.log("Upload successful, URL:", uploadedUrl);
         onChange(uploadedUrl);
       } else {
-        console.error("Failed to upload image");
+        console.error("Upload failed: uploadImage returned null");
         // Fallback to blob URL for local preview
         const blobUrl = URL.createObjectURL(file);
         onChange(blobUrl);
