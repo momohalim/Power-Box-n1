@@ -12,24 +12,27 @@ export function useRealtimeAdminData() {
     let mounted = true;
 
     // Initial load
-    const loadInitialData = async () => {
-      try {
-        setIsLoading(true);
-        const data = await getAdminData();
-        if (mounted) {
-          setAdminData(data);
-          setError(null);
-        }
-      } catch (err) {
-        if (mounted) {
-          setError(err instanceof Error ? err.message : "Failed to load data");
-        }
-      } finally {
-        if (mounted) {
-          setIsLoading(false);
-        }
+  const loadInitialData = async () => {
+    try {
+      console.log("Starting initial data load...");
+      setIsLoading(true);
+      const data = await getAdminData();
+      console.log("Admin data loaded successfully:", data ? "Data found" : "No data");
+      if (mounted) {
+        setAdminData(data);
+        setError(null);
       }
-    };
+    } catch (err) {
+      console.error("Error in loadInitialData:", err);
+      if (mounted) {
+        setError(err instanceof Error ? err.message : "Failed to load data");
+      }
+    } finally {
+      if (mounted) {
+        setIsLoading(false);
+      }
+    }
+  };
 
     loadInitialData();
 
