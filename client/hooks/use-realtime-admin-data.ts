@@ -86,10 +86,16 @@ export function useRealtimeAdminData() {
     }
   };
 
+  const clearUpdateNotification = () => {
+    setUpdateReceived(false);
+  };
+
   return {
     adminData,
     isLoading,
     error,
+    updateReceived,
     refreshData,
+    clearUpdateNotification,
   };
 }
