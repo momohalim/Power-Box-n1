@@ -38,7 +38,8 @@ import { StickyCTA } from "@/components/StickyCTA";
 import { CustomerReviews } from "@/components/CustomerReviews";
 import { ExitIntentPopup } from "@/components/ExitIntentPopup";
 import { useExitIntent } from "@/hooks/use-exit-intent";
-import { getAdminData, AdminData } from "@/lib/admin-storage-supabase";
+import { useRealtimeAdminData } from "@/hooks/use-realtime-admin-data";
+import { AdminData } from "@/lib/admin-storage-supabase";
 
 // Icon mapping for features
 const iconMap: Record<string, React.ComponentType<any>> = {
