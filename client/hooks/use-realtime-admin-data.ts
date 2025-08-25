@@ -6,6 +6,7 @@ export function useRealtimeAdminData() {
   const [adminData, setAdminData] = useState<AdminData | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [updateReceived, setUpdateReceived] = useState(false);
 
   useEffect(() => {
     let mounted = true;
