@@ -7,7 +7,10 @@ interface RealtimeUpdateNotificationProps {
   onHide: () => void;
 }
 
-export function RealtimeUpdateNotification({ show, onHide }: RealtimeUpdateNotificationProps) {
+export function RealtimeUpdateNotification({
+  show,
+  onHide,
+}: RealtimeUpdateNotificationProps) {
   useEffect(() => {
     if (show) {
       const timer = setTimeout(() => {

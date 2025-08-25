@@ -12,25 +12,25 @@ export function useRealtimeAdminData() {
     let mounted = true;
 
     // Initial load
-  const loadInitialData = async () => {
-    try {
-      setIsLoading(true);
-      const data = await getAdminData();
-      if (mounted) {
-        setAdminData(data);
-        setError(null);
+    const loadInitialData = async () => {
+      try {
+        setIsLoading(true);
+        const data = await getAdminData();
+        if (mounted) {
+          setAdminData(data);
+          setError(null);
+        }
+      } catch (err) {
+        console.error("Error loading admin data:", err);
+        if (mounted) {
+          setError(err instanceof Error ? err.message : "Failed to load data");
+        }
+      } finally {
+        if (mounted) {
+          setIsLoading(false);
+        }
       }
-    } catch (err) {
-      console.error("Error loading admin data:", err);
-      if (mounted) {
-        setError(err instanceof Error ? err.message : "Failed to load data");
-      }
-    } finally {
-      if (mounted) {
-        setIsLoading(false);
-      }
-    }
-  };
+    };
 
     loadInitialData();
 
@@ -58,10 +58,12 @@ export function useRealtimeAdminData() {
           } catch (err) {
             console.error("Error refreshing data after real-time update:", err);
             if (mounted) {
-              setError(err instanceof Error ? err.message : "Failed to refresh data");
+              setError(
+                err instanceof Error ? err.message : "Failed to refresh data",
+              );
             }
           }
-        }
+        },
       )
       .subscribe((status) => {
         console.log("Real-time subscription status:", status);

@@ -25,7 +25,9 @@ export function isAdminClientAvailable(): boolean {
 // Helper function to get admin client or throw error
 export function requireAdminClient() {
   if (!supabaseAdmin) {
-    throw new Error("Supabase admin client not available. Please set SUPABASE_SERVICE_ROLE_KEY environment variable.");
+    throw new Error(
+      "Supabase admin client not available. Please set SUPABASE_SERVICE_ROLE_KEY environment variable.",
+    );
   }
   return supabaseAdmin;
 }
@@ -36,7 +38,8 @@ export async function createDatabaseSchema() {
     if (!isAdminClientAvailable()) {
       return {
         success: false,
-        message: "Supabase admin client not configured. Please set SUPABASE_SERVICE_ROLE_KEY environment variable."
+        message:
+          "Supabase admin client not configured. Please set SUPABASE_SERVICE_ROLE_KEY environment variable.",
       };
     }
 
@@ -80,7 +83,8 @@ export async function createStorageBucket() {
     if (!isAdminClientAvailable()) {
       return {
         success: false,
-        error: "Supabase admin client not configured. Please set SUPABASE_SERVICE_ROLE_KEY environment variable."
+        error:
+          "Supabase admin client not configured. Please set SUPABASE_SERVICE_ROLE_KEY environment variable.",
       };
     }
 

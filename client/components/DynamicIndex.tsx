@@ -57,7 +57,13 @@ const iconMap: Record<string, React.ComponentType<any>> = {
 };
 
 export default function DynamicIndex() {
-  const { adminData, isLoading, error, updateReceived, clearUpdateNotification } = useRealtimeAdminData();
+  const {
+    adminData,
+    isLoading,
+    error,
+    updateReceived,
+    clearUpdateNotification,
+  } = useRealtimeAdminData();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [showExitIntent, setShowExitIntent] = useState(false);
@@ -170,7 +176,9 @@ export default function DynamicIndex() {
         <div className="text-center">
           <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-blue-600 mx-auto mb-4"></div>
           <p className="text-lg text-gray-600">Loading content...</p>
-          <p className="text-sm text-gray-500 mt-2">Setting up real-time updates...</p>
+          <p className="text-sm text-gray-500 mt-2">
+            Setting up real-time updates...
+          </p>
         </div>
       </div>
     );
@@ -181,7 +189,9 @@ export default function DynamicIndex() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-red-50 to-pink-100">
         <div className="text-center p-8 bg-white rounded-lg shadow-lg max-w-md">
-          <div className="text-red-500 text-xl mb-4">⚠️ Error Loading Content</div>
+          <div className="text-red-500 text-xl mb-4">
+            ⚠️ Error Loading Content
+          </div>
           <p className="text-gray-600 mb-4">{error}</p>
           <button
             onClick={() => window.location.reload()}
@@ -200,7 +210,9 @@ export default function DynamicIndex() {
       <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 to-gray-100">
         <div className="text-center">
           <p className="text-lg text-gray-600">No content available</p>
-          <p className="text-sm text-gray-500 mt-2">Please check your connection and try again</p>
+          <p className="text-sm text-gray-500 mt-2">
+            Please check your connection and try again
+          </p>
         </div>
       </div>
     );

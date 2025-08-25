@@ -28,7 +28,14 @@ export async function uploadImage(
   path: string,
 ): Promise<string | null> {
   try {
-    console.log("Starting upload for file:", file.name, "size:", file.size, "type:", file.type);
+    console.log(
+      "Starting upload for file:",
+      file.name,
+      "size:",
+      file.size,
+      "type:",
+      file.type,
+    );
 
     const fileExt = file.name.split(".").pop();
     const fileName = `${path}.${fileExt}`;
