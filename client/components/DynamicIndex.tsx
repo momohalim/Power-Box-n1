@@ -56,7 +56,7 @@ const iconMap: Record<string, React.ComponentType<any>> = {
 };
 
 export default function DynamicIndex() {
-  const [adminData, setAdminData] = useState<AdminData | null>(null);
+  const { adminData, isLoading, error } = useRealtimeAdminData();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [showExitIntent, setShowExitIntent] = useState(false);
@@ -65,23 +65,18 @@ export default function DynamicIndex() {
   const walmartUrl =
     "https://www.walmart.com/ip/Healthy-Snack-Box-Tasty-Nutrient-Rich-Variety-42-Count-by-Gift-A-Snack/14479818419?selectedSellerId=16964&selectedOfferId=BEA9DA42A8853A4C927EECB4D702F303&clickid=3PE2sMyDBxycW1s0QQThKWW7Ukp2AmR-AQ%3AGxo0&irgwc=1&sourceid=imp_3PE2sMyDBxycW1s0QQThKWW7Ukp2AmR-AQ%3AGxo0&veh=aff&wmlspartner=imp_5610446&affiliates_ad_id=565706&campaign_id=9383&sharedid=mp_16964_2016489964_knpf1_4mtlu49_BEA9DA42A8853A4C927EECB4D702F303&utm_source=landing&utm_medium=cta&utm_campaign=snackbox";
 
-  // Load admin data on mount and set up SEO
+  // Update SEO meta tags when admin data changes
   useEffect(() => {
-    const loadData = async () => {
-      const data = await getAdminData();
-      setAdminData(data);
-
+    if (adminData) {
       // Update SEO meta tags
-      if (data.seo.metaTitle) {
-        document.title = data.seo.metaTitle;
+      if (adminData.seo.metaTitle) {
+        document.title = adminData.seo.metaTitle;
       }
 
-      updateMetaTag("description", data.seo.metaDescription);
-      updateMetaTag("keywords", data.seo.metaKeywords);
-    };
-
-    loadData();
-  }, []);
+      updateMetaTag("description", adminData.seo.metaDescription);
+      updateMetaTag("keywords", adminData.seo.metaKeywords);
+    }
+  }, [adminData]);
 
   const updateMetaTag = (name: string, content: string) => {
     let meta = document.querySelector(`meta[name="${name}"]`);
