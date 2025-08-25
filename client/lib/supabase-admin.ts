@@ -4,14 +4,23 @@ import type { AdminData } from "./admin-storage";
 // Check if Supabase is properly configured
 export async function checkSupabaseConnection(): Promise<boolean> {
   try {
+    console.log("Testing Supabase connection...");
+
     // Simple test to see if we can connect to Supabase
     const { error } = await supabase
       .from("admin_content")
       .select("count")
       .limit(1);
-    return !error;
+
+    if (error) {
+      console.error("Supabase connection error:", error);
+      return false;
+    }
+
+    console.log("Supabase connection successful");
+    return true;
   } catch (error) {
-    console.warn("Supabase connection test failed:", error);
+    console.error("Supabase connection test failed:", error);
     return false;
   }
 }
